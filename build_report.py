@@ -3,14 +3,14 @@ import hashlib,json,argparse
 from pathlib import Path
 from model_source import build_model,js,put
 ROOT=Path(__file__).parent
-BLUE='#B9441E'
-INK='#242932'
-MUTED='#4B5565'
-OCHRE='#A63D18'
-PAPER='#EDF0F4'
+BLUE='#075BA8'
+INK='#172A42'
+MUTED='#415D76'
+ACCENT='#006978'
+PAPER='#EFF8FC'
 SCHEMA='item/report/definition/'
 SIZE=(1440,900)
-THEME='Instrument-4da63425.json'
+THEME='GlacierCircuit-3e71c220.json'
 
 def literal(s):return {"expr":{"Literal":{"Value":s}}}
 def string(s):return literal("'"+s.replace("'","''")+"'")
@@ -54,7 +54,7 @@ def build(root):
     js(base/'pages'/'pages.json',SCHEMA+'pagesMetadata/1.1.0',pageOrder=list(pages),activePageName=first)
     for page,(heading,subtitle) in pages.items():
         js(base/'pages'/page/'page.json',SCHEMA+'page/2.1.0',name=page,displayName=heading,displayOption="FitToPage",width=SIZE[0],height=SIZE[1],objects={"background":form(color=color(PAPER),transparency=literal("0D"))})
-        text(page,"kicker",(36,6,1320,38),"SERVICE ECONOMICS LAB  /  SYNTHETIC PORTFOLIO CASE  /  2025",13,OCHRE,1)
+        text(page,"kicker",(36,6,1320,38),"SERVICE ECONOMICS LAB  /  SYNTHETIC PORTFOLIO CASE  /  2025",13,ACCENT,1)
         text(page,"heading",(36,40,1350,75),heading,37,INK,2)
         text(page,"subtitle",(36,102,1350,47),subtitle,19,MUTED,3)
         slicer(page,"Entry channel",36,"Origin","EntryChannel")
@@ -63,23 +63,26 @@ def build(root):
         text(page,"footer",(36,845,1350,45),
          "Model scope: labor only · opening-month cohorts · repeat ≠ avoidable cost · see the GitHub project for lineage and tests.",15,MUTED,990)
     for i,metric in enumerate(["Journeys","Labor cost","Cost per journey","7-day repeat rate"]):
-        visual(first,metric,"card",(36,226+152*i,288,132),{"Values":[measure(metric)]},name=metric,order=400+i)
+        visual(first,metric,"card",(36,250+146*i,280,128),{"Values":[measure(metric)]},name=metric,order=400+i)
     month=column("Month","MonthName")
-    visual(first,"trend","lineChart",(347,226,1057,365),{"Category":[month],"Y":[measure("Cost per journey")]},name="01 / Monthly cost per journey · USD",order=500,sort=month)
-    visual(first,"cost channels","clusteredBarChart",(347,611,1057,225),{"Category":[column("Origin","EntryChannel")],"Y":[measure("Repeat labor cost")]},name="02 / Seven-day repeat labor by entry channel · USD",order=501)
+    visual(first,"trend","lineChart",(340,250,1064,350),{"Category":[month],"Y":[measure("Cost per journey")]},name="01 / Monthly cost per journey · USD",order=500,sort=month)
+    visual(first,"cost channels","clusteredBarChart",(340,620,1064,216),{"Category":[column("Origin","EntryChannel")],"Y":[measure("Repeat labor cost")]},name="02 / Seven-day repeat labor by entry channel · USD",order=501)
     for i,metric in enumerate(["H1 labor cost","H2 labor cost","Cost change","Bridge tie-out"]):
         visual(second,metric,"card",(36+344*i,216,326,116),{"Values":[measure(metric)]},name=metric,order=400+i)
-    visual(second,"bridge","waterfallChart",(36,357,808,465),{"Category":[column("BridgeStage","StageName")],"Y":[measure("Bridge step")]},name="01 / H2 minus H1 · additive USD bridge",order=500)
-    visual(second,"bridge groups","tableEx",(860,357,544,465),{"Values":[column("Service","ServiceName")]+[measure(m) for m in ["Mix effect","Unit cost effect","Cost change"]]},name="02 / Variance drivers by service family",order=501)
-    visual(third,"repeat rate","clusteredBarChart",(36,225,575,428),{"Category":[column("Origin","EntryChannel")],"Y":[measure("7-day repeat rate")]},name="01 / Share of journeys with a follow-up in 7 days",order=500)
-    visual(third,"cohort evidence","tableEx",(626,225,778,428),{"Values":[column("Origin","EntryChannel"),column("Service","ServiceName")]+[measure(m) for m in ["Journeys","Repeat journeys","7-day repeat rate","Repeat labor cost","Cost tie-out"]]},name="02 / Cohort evidence · cost tie-out should be zero",order=501)
+    visual(second,"bridge","waterfallChart",(36,350,864,476),{"Category":[column("BridgeStage","StageName")],"Y":[measure("Bridge step")]},name="01 / H2 minus H1 · additive USD bridge",order=500)
+    visual(second,"bridge groups","tableEx",(920,350,484,476),{"Values":[column("Service","ServiceName")]+[measure(m) for m in ["Mix effect","Unit cost effect","Cost change"]]},name="02 / Variance drivers by service family",order=501)
+    visual(third,"repeat rate","clusteredBarChart",(36,235,490,437),{"Category":[column("Origin","EntryChannel")],"Y":[measure("7-day repeat rate")]},name="01 / Share of journeys with a follow-up in 7 days",order=500)
+    visual(third,"cohort evidence","tableEx",(546,235,858,437),{"Values":[column("Origin","EntryChannel"),column("Service","ServiceName")]+[measure(m) for m in ["Journeys","Repeat journeys","7-day repeat rate","Repeat labor cost","Cost tie-out"]]},name="02 / Cohort evidence · cost tie-out should be zero",order=501)
     text(third,"interpretation",(36,690,1300,75),"Action: start with Digital access journeys that enter through self-service. Read a sample before calling the follow-ups avoidable.",20,INK,900)
     r=json.loads((base/'report.json').read_text())
     r["themeCollection"]["customTheme"]={"name":THEME,"reportVersionAtImport":r["themeCollection"]["baseTheme"]["reportVersionAtImport"],"type":"RegisteredResources"}
     r["resourcePackages"]=[p for p in r["resourcePackages"] if p["name"]!="RegisteredResources"]
     r["resourcePackages"].append({"name":"RegisteredResources","type":"RegisteredResources","items":[{"name":THEME,"path":THEME,"type":"CustomTheme"}]})
     put(base/'report.json',json.dumps(r,indent=2)+'\n')
-    put(report/'StaticResources'/'RegisteredResources'/THEME,json.dumps({"name":THEME,"dataColors":[BLUE,"#465570","#647688","#866A49","#915B7D"],"background":"#FFFFFF","foreground":INK,"tableAccent":BLUE,"good":"#28705F","bad":OCHRE,"neutral":"#74683A","textClasses":{"label":{"fontFace":"Segoe UI","fontSize":11},"title":{"fontFace":"Segoe UI Semibold","fontSize":14},"callout":{"fontFace":"Segoe UI Semibold","fontSize":26}}},indent=2)+'\n')
+    theme_dir=report/'StaticResources'/'RegisteredResources'
+    retired=theme_dir/'Instrument-4da63425.json'
+    retired.unlink(missing_ok=True)
+    put(theme_dir/THEME,json.dumps({"name":THEME,"dataColors":[BLUE,"#007C8F","#4A6AAC","#2175A2","#5B598A"],"background":"#FFFFFF","foreground":INK,"tableAccent":BLUE,"good":"#006978","bad":"#4D4B95","neutral":"#536984","textClasses":{"label":{"fontFace":"Segoe UI","fontSize":11},"title":{"fontFace":"Segoe UI Semibold","fontSize":14},"callout":{"fontFace":"Segoe UI Semibold","fontSize":26}}},indent=2)+'\n')
     build_model(root)
 if __name__=="__main__":
     args=argparse.ArgumentParser();args.add_argument("--root",type=Path,default=ROOT/"native");a=args.parse_args();build(a.root)

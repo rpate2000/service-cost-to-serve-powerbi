@@ -8,7 +8,7 @@ Monitor cost and repeat rate together. Start reviewing **Digital access / self-s
 
 ## Native Power BI project
 
-[Download the editable Power BI project](./ServiceCost-PowerBI.zip) · [Read the browser case brief](https://rpate2000.github.io/service-cost-to-serve-powerbi/). The ZIP contains the `.pbip` launcher, three native enhanced report pages, the TMDL semantic model plus Power Query M and DAX, and the data generator. It contains no cache, credentials, proprietary records, or fabricated `.pbix`. The report uses native visuals: overview with a KPI rail, a variance waterfall with cohort evidence, and a repeat-contact investigation view. Visual language: cool gray, graphite, and burnt orange.
+[Download the editable Power BI project](./ServiceCost-PowerBI.zip) · [Read the browser case brief](https://rpate2000.github.io/service-cost-to-serve-powerbi/). The ZIP contains the `.pbip` launcher, three native enhanced report pages, the TMDL semantic model plus Power Query M and DAX, and the data generator. It contains no cache, credentials, proprietary records, or fabricated `.pbix`. The report uses native visuals: overview with a KPI rail, a variance waterfall with cohort evidence, and a repeat-contact investigation view. Visual language: glacier white, deep blue, and cyan, with a vertical instrument rail and a larger variance stage.
 
 1. Unzip into a short path, for example `C:\ServiceCost`. Open a terminal in that folder and run `python simulate.py --data C:/ServiceCost/data` (Python 3.10+). Fully generated data is about 18 MB; for a connectivity smoke check, use `--per-month 100`.
 2. Use a recent **Windows Power BI Desktop** version. Enable Power BI Project/Enhanced Report Format preview features if your version requires it, then open `ServiceCost.pbip`.
@@ -22,6 +22,24 @@ Monitor cost and repeat rate together. Start reviewing **Digital access / self-s
 | Labor cost | $2,476,458.80 | $2,473,918.19 |
 | Repeat journeys | 42,392 | 46,793 |
 | Seven-day repeat labor | $904,114.60 | $1,073,206.07 |
+
+## Report page previews
+
+These images were rendered from the editable Power BI project's page layouts and the independently checked synthetic figures. They are **not Power BI Desktop screenshots**. Download the project above to use the report filters in Power BI Desktop.
+
+### 1. Cost observatory
+
+![Rendered preview of the cost observatory: a KPI rail, monthly cost-per-journey trend, and repeat labor by entry channel.](./preview-cost-observatory.svg)
+
+### 2. Variance bridge
+
+![Rendered preview of the cost bridge: the $198,183 mix benefit is mostly offset by $195,642 of higher unit cost.](./preview-variance-bridge.svg)
+
+### 3. Repeat-contact evidence
+
+![Rendered preview of seven-day follow-up rates and cohort-level labor-cost reconciliation.](./preview-repeat-contact-evidence.svg)
+
+Rebuild the images after extracting the native project with `python render_previews.py`.
 
 ## Technical skills and evidence
 
