@@ -8,7 +8,7 @@ Monitor cost and repeat rate together. Start reviewing **Digital access / self-s
 
 ## Native Power BI project
 
-[Download the editable Power BI project](./ServiceCost-PowerBI.zip) · [Read the browser case brief](https://rpate2000.github.io/service-cost-to-serve-powerbi/). The ZIP contains the `.pbip` launcher, three native enhanced report pages, the TMDL semantic model plus Power Query M and DAX, and the data generator. It contains no cache, credentials, proprietary records, or fabricated `.pbix`. The report uses native visuals: overview with a KPI rail, a variance waterfall with cohort evidence, and a repeat-contact investigation view. Visual language: glacier white, deep blue, and cyan, with a vertical instrument rail and a larger variance stage.
+[Download the editable Power BI project](./ServiceCost-PowerBI.zip) · [Open the interactive browser report](https://rpate2000.github.io/service-cost-to-serve-powerbi/). The ZIP contains the `.pbip` launcher, three native enhanced report pages, the TMDL semantic model plus Power Query M and DAX, and the data generator. It contains no cache, credentials, proprietary records, or fabricated `.pbix`. The report uses native visuals: overview with a KPI rail, a variance waterfall with cohort evidence, and a repeat-contact investigation view. Visual language: glacier white, deep blue, and cyan, with a vertical instrument rail and a larger variance stage.
 
 1. Unzip into a short path, for example `C:\ServiceCost`. Open a terminal in that folder and run `python simulate.py --data C:/ServiceCost/data` (Python 3.10+). Fully generated data is about 18 MB; for a connectivity smoke check, use `--per-month 100`.
 2. Use a recent **Windows Power BI Desktop** version. Enable Power BI Project/Enhanced Report Format preview features if your version requires it, then open `ServiceCost.pbip`.
@@ -22,6 +22,12 @@ Monitor cost and repeat rate together. Start reviewing **Digital access / self-s
 | Labor cost | $2,476,458.80 | $2,473,918.19 |
 | Repeat journeys | 42,392 | 46,793 |
 | Seven-day repeat labor | $904,114.60 | $1,073,206.07 |
+
+### Browser scenario workbench
+
+[Open the interactive browser report](https://rpate2000.github.io/service-cost-to-serve-powerbi/). Change the opening period, service family, and entry channel to recalculate the monthly chart and weighted seven-day repeat rate. Move the handling-time slider from 0% to 50% to model reduced labor on **already observed** seven-day repeat contacts. It holds contact counts, hourly cost rates, original contacts, and work after day seven fixed. The what-if is arithmetic, not a forecast or measured savings. Export the exact selected period and scenario as a monthly CSV, or use **Reset filters** to restore the full-year baseline.
+
+The browser values are generated from the same 240,000 synthetic journeys and 357,860 touches as the native Power BI project. To regenerate the 240 observation cohorts, run `python build_live_data.py` from the repository root. Run `node --test test_scenario.cjs` to check the full-year tie-out, filtered cohorts, scenario invariants and export.
 
 ## Report page previews
 
